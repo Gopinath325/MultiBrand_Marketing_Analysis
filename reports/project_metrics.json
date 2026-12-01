@@ -1,0 +1,16 @@
+{
+    "records": 166665,
+    "columns": 17,
+    "brands": [
+        "Nykaa",
+        "Purplle",
+        "Tira"
+    ],
+    "duplicates_removed": 0,
+    "target": "revenue",
+    "model_status": "Successfully trained",
+    "task": "Regression",
+    "mae": 53882.0446,
+    "rmse": 139651.172,
+    "r2_score": 0.9139
+}

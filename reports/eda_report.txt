@@ -1,0 +1,184 @@
+MULTI-BRAND MARKETING CAMPAIGN EDA REPORT
+============================================================
+Total Records: 166665
+Total Columns: 17
+Duplicates Removed: 0
+
+DATASET INFORMATION
+
+Print a concise summary of a DataFrame.
+
+This method prints information about a DataFrame including
+the index dtype and columns, non-null values and memory usage.
+
+Parameters
+----------
+verbose : bool, optional
+    Whether to print the full summary. By default, the setting in
+    ``pandas.options.display.max_info_columns`` is followed.
+buf : writable buffer, defaults to sys.stdout
+    Where to send the output. By default, the output is printed to
+    sys.stdout. Pass a writable buffer if you need to further process
+    the output.
+max_cols : int, optional
+    When to switch from the verbose to the truncated output. If the
+    DataFrame has more than `max_cols` columns, the truncated output
+    is used. By default, the setting in
+    ``pandas.options.display.max_info_columns`` is used.
+memory_usage : bool, str, optional
+    Specifies whether total memory usage of the DataFrame
+    elements (including the index) should be displayed. By default,
+    this follows the ``pandas.options.display.memory_usage`` setting.
+
+    True always show memory usage. False never shows memory usage.
+    A value of 'deep' is equivalent to "True with deep introspection".
+    Memory usage is shown in human-readable units (base-2
+    representation). Without deep introspection a memory estimation is
+    made based in column dtype and number of rows assuming values
+    consume the same memory amount for corresponding dtypes. With deep
+    memory introspection, a real memory usage calculation is performed
+    at the cost of computational resources. See the
+    :ref:`Frequently Asked Questions <df-memory-usage>` for more
+    details.
+show_counts : bool, optional
+    Whether to show the non-null counts. By default, this is shown
+    only if the DataFrame is smaller than
+    ``pandas.options.display.max_info_rows`` and
+    ``pandas.options.display.max_info_columns``. A value of True always
+    shows the counts, and False never shows the counts.
+
+Returns
+-------
+None
+    This method prints a summary of a DataFrame and returns None.
+
+See Also
+--------
+DataFrame.describe: Generate descriptive statistics of DataFrame
+    columns.
+DataFrame.memory_usage: Memory usage of DataFrame columns.
+
+Examples
+--------
+>>> int_values = [1, 2, 3, 4, 5]
+>>> text_values = ['alpha', 'beta', 'gamma', 'delta', 'epsilon']
+>>> float_values = [0.0, 0.25, 0.5, 0.75, 1.0]
+>>> df = pd.DataFrame({"int_col": int_values, "text_col": text_values,
+...                   "float_col": float_values})
+>>> df
+    int_col text_col  float_col
+0        1    alpha       0.00
+1        2     beta       0.25
+2        3    gamma       0.50
+3        4    delta       0.75
+4        5  epsilon       1.00
+
+Prints information of all columns:
+
+>>> df.info(verbose=True)
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 5 entries, 0 to 4
+Data columns (total 3 columns):
+ #   Column     Non-Null Count  Dtype
+---  ------     --------------  -----
+ 0   int_col    5 non-null      int64
+ 1   text_col   5 non-null      object
+ 2   float_col  5 non-null      float64
+dtypes: float64(1), int64(1), object(1)
+memory usage: 248.0+ bytes
+
+Prints a summary of columns count and its dtypes but not per column
+information:
+
+>>> df.info(verbose=False)
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 5 entries, 0 to 4
+Columns: 3 entries, int_col to float_col
+dtypes: float64(1), int64(1), object(1)
+memory usage: 248.0+ bytes
+
+Pipe output of DataFrame.info to buffer instead of sys.stdout, get
+buffer content and writes to a text file:
+
+>>> import io
+>>> buffer = io.StringIO()
+>>> df.info(buf=buffer)
+>>> s = buffer.getvalue()
+>>> with open("df_info.txt", "w",
+...           encoding="utf-8") as f:  # doctest: +SKIP
+...     f.write(s)
+260
+
+The `memory_usage` parameter allows deep introspection mode, specially
+useful for big DataFrames and fine-tune memory optimization:
+
+>>> random_strings_array = np.random.choice(['a', 'b', 'c'], 10 ** 6)
+>>> df = pd.DataFrame({
+...     'column_1': np.random.choice(['a', 'b', 'c'], 10 ** 6),
+...     'column_2': np.random.choice(['a', 'b', 'c'], 10 ** 6),
+...     'column_3': np.random.choice(['a', 'b', 'c'], 10 ** 6)
+... })
+>>> df.info()
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 1000000 entries, 0 to 999999
+Data columns (total 3 columns):
+ #   Column    Non-Null Count    Dtype
+---  ------    --------------    -----
+ 0   column_1  1000000 non-null  object
+ 1   column_2  1000000 non-null  object
+ 2   column_3  1000000 non-null  object
+dtypes: object(3)
+memory usage: 22.9+ MB
+
+>>> df.info(memory_usage='deep')
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 1000000 entries, 0 to 999999
+Data columns (total 3 columns):
+ #   Column    Non-Null Count    Dtype
+---  ------    --------------    -----
+ 0   column_1  1000000 non-null  object
+ 1   column_2  1000000 non-null  object
+ 2   column_3  1000000 non-null  object
+dtypes: object(3)
+memory usage: 165.9 MB
+
+
+BRAND SUMMARY
+  brand  Campaign_Records
+  Nykaa             55555
+Purplle             55555
+   Tira             55555
+
+MISSING VALUE REPORT
+          Column  Missing_Count  Missing_Percentage
+     campaign_id           5417                3.25
+   campaign_type           8358                5.01
+ target_audience           8172                4.90
+        duration           8323                4.99
+    channel_used           8282                4.97
+     impressions           8224                4.93
+          clicks           8224                4.93
+           leads           8090                4.85
+     conversions           8000                4.80
+         revenue           8304                4.98
+acquisition_cost           8161                4.90
+             roi           8298                4.98
+        language           8299                4.98
+engagement_score           8081                4.85
+customer_segment           8175                4.91
+            date           8099                4.86
+           brand              0                0.00
+
+STATISTICAL SUMMARY
+       campaign_id campaign_type   target_audience       duration channel_used    impressions         clicks          leads    conversions       revenue  acquisition_cost            roi language  engagement_score customer_segment     date   brand
+count       166665        166665            166665  166665.000000       166665  166665.000000  166665.000000  166665.000000  166665.000000  1.666650e+05     166665.000000  166665.000000   166665     166665.000000           166665   166665  166665
+unique      161249             6                 6            NaN          157            NaN            NaN            NaN            NaN           NaN               NaN            NaN        5               NaN                6      360       3
+top        Unknown    Influencer  Premium Shoppers            NaN        Email            NaN            NaN            NaN            NaN           NaN               NaN            NaN    Hindi               NaN            Youth  Unknown   Nykaa
+freq          5417         31817             31927            NaN         8953            NaN            NaN            NaN            NaN           NaN               NaN            NaN    39715               NaN            31925     8099   55555
+mean           NaN           NaN               NaN      17.464183          NaN   55070.942483    4646.634590    1852.937011    1016.330177  5.061062e+05        368.599021       2.623698      NaN         13.756366              NaN      NaN     NaN
+std            NaN           NaN               NaN       7.312826          NaN   25313.049988    3102.538446    1397.723107     838.602514  4.764853e+05        524.652180       4.383809      NaN          6.172954              NaN      NaN     NaN
+min            NaN           NaN               NaN       5.000000          NaN   10001.000000     202.000000      48.000000      17.000000  3.895000e+03          8.180000      -0.990000      NaN          2.560000              NaN      NaN     NaN
+25%            NaN           NaN               NaN      11.000000          NaN   33783.000000    2185.000000     809.000000     417.000000  1.854360e+05        111.100000       0.090000      NaN          8.650000              NaN      NaN     NaN
+50%            NaN           NaN               NaN      17.000000          NaN   55113.000000    3908.000000    1476.000000     775.000000  3.588720e+05        208.725000       1.240000      NaN         13.590000              NaN      NaN     NaN
+75%            NaN           NaN               NaN      24.000000          NaN   76427.000000    6510.000000    2525.000000    1357.000000  6.595050e+05        410.920000       3.400000      NaN         18.530000              NaN      NaN     NaN
+max            NaN           NaN               NaN      30.000000          NaN  100000.000000   14944.000000    8876.000000    6686.000000  4.579910e+06      15473.160000      79.300000      NaN         30.990000              NaN      NaN     NaN
